@@ -65,16 +65,15 @@ class OverlayService : Service() {
 
     // ---- the edge trigger ----
     private fun addTrigger() {
-        val view = View(this).apply { setBackgroundColor(0x01000000) }
+        val view = View(this).apply { setBackgroundColor(0x66FFFFFF) }
         val lp = WindowManager.LayoutParams(
-            dp(64), dp(180),
+            dp(28), dp(140),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = 0; y = dp(52)
+            x = 0; y = dp(80)
         }
 
         var downY = 0f
@@ -85,7 +84,7 @@ class OverlayService : Service() {
                 MotionEvent.ACTION_UP -> {
                     val dy = e.rawY - downY
                     val dx = abs(e.rawX - downX)
-                    if (dy > dp(40) && dy > dx) showPanel()  // downward swipe
+                    if (dy > dp(20) || (dy < dp(10) && dx < dp(10))) showPanel()  // downward swipe
                     true
                 }
                 else -> true
