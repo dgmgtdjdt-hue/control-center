@@ -65,16 +65,16 @@ class OverlayService : Service() {
 
     // ---- the edge trigger ----
     private fun addTrigger() {
-        val view = View(this)
+        val view = View(this).apply { setBackgroundColor(0x01000000) }
         val lp = WindowManager.LayoutParams(
-            dp(48), dp(140),
+            dp(64), dp(180),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.END
-            x = 0; y = dp(8)
+            x = 0; y = dp(52)
         }
 
         var downY = 0f
